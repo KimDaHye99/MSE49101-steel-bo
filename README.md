@@ -21,7 +21,8 @@ Retrospective pool-based Bayesian Optimization campaign on the experimental `ste
 │   ├── 00_load.py            # W09-1 Step 8 smoke test (matbench_expt_gap)
 │   ├── 01_prepare_data.py    # Clean steel_strength pool & plot fig1_dataset_tradeoff
 │   ├── 02_run_bo.py          # Run 20-seed benchmark (5 methods + 5%/10%/15% sensitivity)
-│   └── 03_plot_results.py    # Generate publication-quality figures (fig2–fig5, .png + .svg)
+│   ├── 03_plot_results.py    # Generate publication-quality figures (fig0–fig5, .png + .svg)
+│   └── 04_make_slides.py     # Assemble figure-only slides (.pptx + submission .pdf)
 ├── tests/
 │   ├── test_setup.py         # Config invariants & .gitignore checks
 │   └── test_no_peeking.py    # Automated hidden-label & pool-integrity proof
@@ -44,6 +45,7 @@ Retrospective pool-based Bayesian Optimization campaign on the experimental `ste
    python scripts/01_prepare_data.py
    python scripts/02_run_bo.py
    python scripts/03_plot_results.py
+   python scripts/04_make_slides.py
    ```
 
 3. **Run automated no-peeking and setup tests**:
