@@ -38,7 +38,7 @@ def plot_dataset_tradeoff(df, target_col: str, constr_col: str, thr: float, out_
         color="#1f5a99",
         alpha=0.75,
         s=42,
-        label=f"Feasible (>= {thr:.0f}%)",
+        label=f"Feasible (≥ {thr:.0f}%)",
     )
     ax.axvline(thr, color="#333333", linestyle="--", linewidth=2.5, label=f"Threshold ({thr:.0f}%)")
 
