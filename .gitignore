@@ -1,0 +1,25 @@
+# Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Raw datasets (re-downloaded via scripts/)
+data/raw/
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# OS & Editor
+.DS_Store
+.vscode/
+
+# Large audio recordings (keep locally or submit separately)
+*.wav
+*.mp3
+*.m4a
