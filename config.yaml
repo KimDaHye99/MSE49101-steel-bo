@@ -1,0 +1,65 @@
+# Single source of truth for reproducible BO experiments (MSE49101)
+# Application: Structural Steels — Constrained Bayesian Optimization (Slide 29)
+
+project:
+  name: "01_AI_material_BO"
+  application: "structural_steels"
+  research_question: >-
+    Within a 30-query budget (10% of 303 steels), can constrained BO (GP + cEI)
+    outperform random search in best feasible yield strength (elongation >= 5%)
+    by at least 100 MPa while cutting infeasible queries vs. unconstrained EI?
+
+dataset:
+  name: "steel_strength"
+  source: "matminer (Citrine Informatics)"
+  raw_path: "data/raw/steel_strength.csv"
+  processed_path: "data/processed/steel_pool.csv"
+  id_col: "formula"
+  feature_cols:
+    - "c"
+    - "mn"
+    - "si"
+    - "cr"
+    - "ni"
+    - "mo"
+    - "v"
+    - "n"
+    - "nb"
+    - "co"
+    - "w"
+    - "al"
+    - "ti"
+  target_col: "yield strength"
+  constraint_col: "elongation"
+  objective: "max"
+  constraint_direction: ">="
+  constraint_threshold: 5.0            # primary ductility threshold from Slide 29 (%)
+  sensitivity_thresholds: [5.0, 10.0, 15.0]  # compare Slide 29 (5%) vs tighter (10%, 15%)
+  drop_missing_constraint: true        # 312 -> 303 steels with valid elongation
+
+bo:
+  # Course rule: at most 150 queries, or 10% of pool if pool < 1,500
+  # Pool = 303 -> floor(0.10 * 303) = 30 queries (incl. 5 starting points)
+  budget: 30
+  n_init: 5
+  init_strategy: "random_shared"       # uniform random per seed, shared across all methods
+  standardize_in_loop: true            # fit StandardScaler ONLY on queried data
+  surrogate: "gp_matern52"
+  gp_n_restarts: 3
+  methods:
+    - "random"                         # required baseline (same pool, budget, seeds)
+    - "greedy_mean"                    # exploitation only (mu_y * P(feas))
+    - "ei"                             # unconstrained EI (ignores ductility constraint)
+    - "cei"                            # constrained EI = EI * P(feas) (Slide 23)
+    - "cucb"                           # constrained UCB = UCB(beta=2) * P(feas)
+  ucb_beta: 2.0
+  top_feasible_quantile: 0.95          # top-5% feasible yield strength target for AF
+
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+outputs:
+  results_dir: "results"
+  curves_csv: "results/curves.csv"
+  summary_csv: "results/summary.csv"
+  threshold_summary_csv: "results/threshold_summary.csv"
+  figures_dir: "figures"
