@@ -4,7 +4,7 @@
 - **Deliverables**:
   1. Slides as **PDF** (`slides/MSE49101_Steel_BO.pdf`) — **one sentence title (≤ 15 words) + figures only** (NO bullet points, paragraphs, text boxes, text screenshots, or speaker notes)
   2. **Audio recording** of the full ~9-minute talk in English (using `docs/TALK_SCRIPT.md` / PPTX speaker notes)
-  3. **Code** at fixed Git tag `v1.0-submission`, with `environment.yml` and `config.yaml` seeds
+  3. **Code** at fixed Git tag `v1.1-submission`, with `environment.yml` and `config.yaml` seeds
 - **Grading**: 12 checklist items × 5 points = 60 points (40% of course grade). Every part of an item is required (no partial credit). Recording sets the ceiling for Checklist A.
 
 ---

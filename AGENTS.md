@@ -14,10 +14,4 @@
 - Log modeling choices (representation, surrogate, hyperparameters, acquisition rule, starting points, constraints, limitations) and alternatives in `DECISIONS.md`.
 - Track final talk and reproducibility criteria (Checklist A1–A10, B1–B2) in `docs/CHECKLIST.md`.
 - Keep `README.md` executable from a fresh clone with zero edits.
-
-## Imported References (from ScientificAILab/AtomisticSkills)
-- Plotting rules: follow `.agents/rules/plot-standards.md` (font size 14, `figsize=(6, 5)` or `(5, 5)`, `linewidth=2.5`, `ax.grid(False)`, `ax.legend(frameon=False)`, bold axis labels, save both `.png` and `.svg`). Note: final slides must contain one finding title and figures only (no bullets, paragraphs, or text boxes).
-- Skills in `.agents/skills/`:
-  - `ml-bayesian-optimization`: reference GP + EI / Sobol / BO plotting scripts. **Important distinction**: AtomisticSkills' script optimizes continuous ranges, whereas this course project runs **pool-based retrospective BO** over a frozen dataset with hidden labels, a random baseline, and multiple seeds.
-  - `general-presentation`: `python-pptx` helper (`slide_utils.py`) for assembling figure-only slides.
-  - `general-fair-data-review`: pre-submission FAIR & reproducibility audit checklist.
+- Plotting standards: font size 14, `figsize=(6, 5)` or `(5, 5)`, `linewidth=2.5`, `ax.grid(False)`, `ax.legend(frameon=False)`, bold axis labels, save both `.png` and `.svg`.
